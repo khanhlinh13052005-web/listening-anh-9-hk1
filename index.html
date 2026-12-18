@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Nghe Tiếng Anh 9 (Unit 1 – Unit 5) - Audio SGK</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --warn-bg: #fef9c3;
+      --warn-border: #facc15;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; }
+    .brand p { font-size: 0.88rem; opacity: 0.9; }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .st-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 0.86rem;
+      width: 150px;
+    }
+    .st-input::placeholder { color: rgba(255,255,255,0.75); }
+    .progress-pill {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Level 1: Unit Tabs */
+    .unit-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .unit-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 0 16px;
+      overflow-x: auto;
+    }
+    .unit-tab {
+      padding: 13px 16px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .unit-tab:hover { color: var(--primary); }
+    .unit-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+    .unit-header { margin-bottom: 16px; }
+    .unit-header h2 { font-size: 1.3rem; color: var(--primary-dark); }
+
+    /* Level 2: Sub-tabs */
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .done-badge {
+      background: var(--success);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Vocab Flashcards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .v-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .v-word { font-size: 1.18rem; font-weight: 800; color: var(--primary); }
+    .v-pos { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .v-ipa { font-size: 0.9rem; color: #0369a1; margin-top: 2px; }
+    .v-meaning { font-weight: 700; font-size: 0.94rem; }
+    .v-speak {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v-speak:hover { background: var(--primary); color: #fff; }
+    .v-colloc {
+      background: #eff6ff;
+      border-left: 3.5px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .v-ex {
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .v-ex-vi { color: var(--muted); font-size: 0.81rem; margin-top: 2px; }
+
+    /* Sticky Audio Player */
+    .sticky-player {
+      position: sticky;
+      top: 52px;
+      z-index: 80;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
+    }
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .player-title { font-weight: 700; color: var(--primary-dark); font-size: 0.98rem; }
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    audio {
+      width: 100%;
+      height: 40px;
+      outline: none;
+    }
+    .audio-ok {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .audio-err {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #854d0e;
+    }
+    .manual-pick-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .transcript-box {
+      display: none;
+      margin-top: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+    .transcript-box.show { display: block; }
+    .transcript-box p { margin-bottom: 8px; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-success { background: var(--success); color: #fff; padding: 11px 26px; font-size: 0.96rem; }
+    .btn-success:hover { background: #15803d; }
+    .speed-sel {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .task-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .task-inst { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+    .q-item.correct { background: var(--success-bg); border-color: var(--success); }
+    .q-item.incorrect { background: var(--error-bg); border-color: var(--error); }
+    .q-text { font-weight: 600; font-size: 0.94rem; margin-bottom: 9px; }
+    .tf-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mc-col { display: flex; flex-direction: column; gap: 7px; }
+    label.opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    label.opt:hover { border-color: var(--primary); }
+
+    .gap-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      line-height: 2.1;
+      font-size: 0.96rem;
+    }
+    .gap-input {
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #fff;
+      padding: 2px 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      width: 150px;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+    .gap-input:focus { outline: none; background: var(--primary-light); }
+    .gap-input.correct { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+    .gap-input.incorrect { border-color: var(--error); background: var(--error-bg); color: #7f1d1d; }
+    .inline-ans { font-size: 0.84rem; font-weight: 700; margin-left: 4px; }
+
+    .feedback {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { color: #14532d; }
+    .feedback.bad { color: #991b1b; }
+
+    .result-banner {
+      display: none;
+      margin-top: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .result-banner.show { display: block; }
+    .res-score { font-size: 1.9rem; font-weight: 800; color: #4ade80; margin: 4px 0; }
+
+    @media (max-width: 900px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .vocab-grid { grid-template-columns: 1fr; }
+      .st-input { width: 100%; }
+      .gap-input { width: 125px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎧 LUYỆN NGHE TIẾNG ANH 9 (UNIT 1 – UNIT 5)</h1>
+        <p>Audio SGK chuẩn (tự động dò đường dẫn) • Từ vựng & IPA • Lưu tiến độ</p>
+      </div>
+      <div class="header-right">
+        <input type="text" id="studentName" class="st-input" placeholder="Họ và tên..." oninput="saveProfile()" />
+        <input type="text" id="studentClass" class="st-input" style="width:100px;" placeholder="Lớp..." oninput="saveProfile()" />
+        <div class="progress-pill" id="progressPill">Đã làm: 0 / 10 bài</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEVEL 1: UNIT TABS -->
+  <nav class="unit-nav">
+    <div class="unit-nav-inner" id="unitNav"></div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="unit-header">
+      <h2 id="unitTitle"></h2>
+    </div>
+
+    <!-- LEVEL 2: SUB-TABS -->
+    <div class="sub-nav" id="subNav"></div>
+
+    <!-- DYNAMIC CONTENT AREA -->
+    <div id="contentArea"></div>
+  </main>
+
+<script>
+  const UNITS = [{"id": "u1", "label": "Unit 1", "topic": "Local Community", "vocab": [{"word": "suburb", "pos": "(n)", "ipa": "/ˈsʌb.ɜːb/", "meaning": "vùng ngoại ô", "colloc": "live in a suburb (sống ở vùng ngoại ô)", "exEn": "By the way, we moved to a new house in a <strong>suburb</strong> last month.", "exVi": "Nhân tiện, nhà mình mới chuyển đến một ngôi nhà mới ở vùng ngoại ô tháng trước."}, {"word": "craft village", "pos": "(n phr)", "ipa": "/krɑːft ˈvɪl.ɪdʒ/", "meaning": "làng nghề thủ công", "colloc": "traditional craft village (làng nghề truyền thống)", "exEn": "And there's a <strong>craft village</strong> near our house.", "exVi": "Và có một làng nghề thủ công ngay gần nhà mình."}, {"word": "get on with", "pos": "(phr v)", "ipa": "/ɡet ɒn wɪð/", "meaning": "hòa thuận, có mối quan hệ tốt với", "colloc": "get on well with neighbours (hòa thuận với hàng xóm)", "exEn": "They're nice. I think we will <strong>get on with</strong> them.", "exVi": "Họ rất tốt bụng. Mình nghĩ nhà mình sẽ hòa thuận với họ."}, {"word": "community helper", "pos": "(n phr)", "ipa": "/kəˈmjuː.nə.ti ˈhel.pər/", "meaning": "người phục vụ cộng đồng", "colloc": "favourite community helper (người phục vụ cộng đồng yêu thích)", "exEn": "There are many great <strong>community helpers</strong> in our neighbourhood.", "exVi": "Có rất nhiều người phục vụ cộng đồng tuyệt vời trong khu phố của chúng tôi."}, {"word": "garbage collector", "pos": "(n phr)", "ipa": "/ˈɡɑː.bɪdʒ kəˌlek.tər/", "meaning": "nhân viên thu gom rác", "colloc": "garbage cart (xe chở rác) • sort rubbish (phân loại rác)", "exEn": "My favourite community helper is Mr Vinh, the <strong>garbage collector</strong>.", "exVi": "Người phục vụ cộng đồng yêu thích của tôi là chú Vinh, nhân viên thu gom rác."}, {"word": "reflective stripe", "pos": "(n phr)", "ipa": "/rɪˈflek.tɪv straɪp/", "meaning": "vạch phản quang", "colloc": "uniform with reflective stripes (đồng phục có vạch phản quang)", "exEn": "He usually wears a green uniform with <strong>reflective stripes</strong>.", "exVi": "Chú ấy thường mặc bộ đồng phục màu xanh lá có vạch phản quang."}], "audios": [{"id": "u1_1", "title": "Audio 1: Moving to a New Suburb (Ann & Mi)", "transcript": ["<strong>Ann:</strong> Hi, Mi. Long time no see. How're you doing?", "<strong>Mi:</strong> I'm fine, thanks. By the way, we moved to a new house in a suburb last month.", "<strong>Ann:</strong> Oh, that's why I haven't seen you in the Reading Club very often.", "<strong>Mi:</strong> Yes. We're still busy moving in, you know.", "<strong>Ann:</strong> How's your new neighbourhood?", "<strong>Mi:</strong> It's much bigger than our old one. The streets are wider, and there are fewer people.", "<strong>Ann:</strong> What about the facilities?", "<strong>Mi:</strong> It has all the things we need: shopping malls, parks, and hospitals. And there's a craft village near our house.", "<strong>Ann:</strong> Great! How're your new neighbours?", "<strong>Mi:</strong> They're nice. Last Sunday when I was looking for the way to the bus station, a lady came and showed me the way. I think we will get on with them.", "<strong>Ann:</strong> That reminds me of the time our family moved to Viet Nam. We didn't know where to buy stuff for our house, and the new neighbours in the community gave us useful advice. I guess you like your new place.", "<strong>Mi:</strong> Sure. I really love where I live now."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the conversation between Ann and Mi. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Mi's family moved to a new house in the city centre last month.", "ans": "F", "exp": "Sai: Nhà Mi chuyển đến vùng ngoại ô ('in a suburb last month')."}, {"q": "2. Mi's new neighbourhood has wider streets and fewer people than the old one.", "ans": "T", "exp": "Đúng: 'The streets are wider, and there are fewer people.'"}, {"q": "3. Last Sunday, a lady showed Mi the way to the bus station.", "ans": "T", "exp": "Đúng: 'Last Sunday when I was looking for the way to the bus station, a lady came and showed me the way.'"}, {"q": "4. When Ann's family moved to Viet Nam, their neighbours did not help them.", "ans": "F", "exp": "Sai: Hàng xóm mới đã cho gia đình Ann nhiều lời khuyên hữu ích ('gave us useful advice')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "Ann hasn't seen Mi often in the {0} because Mi's family is busy moving in. Mi's new neighbourhood has shopping malls, parks, {1}, and a {2} nearby. Mi thinks her family will {3} with their nice new neighbours.", "blanks": [{"valid": ["reading club"], "label": "Reading Club"}, {"valid": ["hospitals"], "label": "hospitals"}, {"valid": ["craft village"], "label": "craft village"}, {"valid": ["get on"], "label": "get on"}]}]}, {"id": "u1_2", "title": "Audio 2: My Favourite Community Helper (Radio Programme)", "transcript": ["<strong>Announcer:</strong> This is An Binh Commune Radio Station. In today's special programme, we will share with you a piece of writing which won first prize in our writing contest called 'My Favourite Community Helper'. This was written by Mi, a grade 9 student.", "There are many great community helpers in our neighbourhood but my favourite one is Mr Vinh, the garbage collector. Mr Vinh is a tall and slim man. He usually wears a green uniform with reflective stripes. He is hard-working and responsible. Every day he goes to our neighbourhood at 6 p.m. with a garbage cart. He instructs everyone to put garbage in the correct bin: recyclable and non-recyclable, and then goes to the next neighbourhood. At about 9 p.m. he comes back and empties all the bins carefully. Mr Vinh is also friendly. He usually keeps a smile on his face. He talks with the people in our community cheerfully about his work and the importance of sorting rubbish. We all love him."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the radio programme and choose the best answer (A, B, C, or D).", "items": [{"q": "1. What prize did Mi's piece of writing win in the contest?", "opts": ["A. First prize", "B. Second prize", "C. Third prize", "D. Consolation prize"], "ans": 0, "exp": "Đáp án A: 'a piece of writing which won first prize in our writing contest'."}, {"q": "2. What does Mr Vinh usually wear?", "opts": ["A. A blue jacket", "B. A yellow hat", "C. A green uniform with reflective stripes", "D. A white shirt"], "ans": 2, "exp": "Đáp án C: 'He usually wears a green uniform with reflective stripes.'"}, {"q": "3. What time does Mr Vinh come back to empty all the bins?", "opts": ["A. At 6 p.m.", "B. At 7 p.m.", "C. At 8 p.m.", "D. At about 9 p.m."], "ans": 3, "exp": "Đáp án D: 'At about 9 p.m. he comes back and empties all the bins carefully.'"}, {"q": "4. What does Mr Vinh cheerfully talk with people about?", "opts": ["A. His family", "B. His work and the importance of sorting rubbish", "C. The weather", "D. Local news"], "ans": 1, "exp": "Đáp án B: 'He talks with the people in our community cheerfully about his work and the importance of sorting rubbish.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the description with NO MORE THAN TWO WORDS.", "text": "Mr Vinh is a tall and {0} garbage collector who is hard-working and {1}. Every day at 6 p.m., he arrives with a {2} and instructs everyone to put rubbish into recyclable and {3} bins.", "blanks": [{"valid": ["slim"], "label": "slim"}, {"valid": ["responsible"], "label": "responsible"}, {"valid": ["garbage cart"], "label": "garbage cart"}, {"valid": ["non-recyclable", "non recyclable"], "label": "non-recyclable"}]}]}]}, {"id": "u2", "label": "Unit 2", "topic": "City Life", "vocab": [{"word": "packed with", "pos": "(adj phr)", "ipa": "/pækt wɪð/", "meaning": "chật ních, đông nghịt", "colloc": "packed with people (đông nghịt người)", "exEn": "I rarely use the bus. It's slow and <strong>packed with</strong> people.", "exVi": "Mình hiếm khi đi xe buýt. Nó vừa chậm vừa đông nghịt người."}, {"word": "traffic congestion", "pos": "(n phr)", "ipa": "/ˈtræf.ɪk kənˈdʒes.tʃən/", "meaning": "tắc nghẽn giao thông", "colloc": "congested streets (đường phố tắc nghẽn)", "exEn": "<strong>Traffic congestion</strong> is terrible in London.", "exVi": "Tắc nghẽn giao thông ở London thật kinh khủng."}, {"word": "construction site", "pos": "(n phr)", "ipa": "/kənˈstrʌk.ʃən saɪt/", "meaning": "công trường xây dựng", "colloc": "dusty construction site (công trường bụi bặm)", "exEn": "There's a <strong>construction site</strong> in my neighbourhood, so it's very dusty.", "exVi": "Có một công trường xây dựng trong khu mình ở nên rất bụi."}, {"word": "itchy eyes", "pos": "(n phr)", "ipa": "/ˈɪtʃ.i aɪz/", "meaning": "ngứa mắt", "colloc": "get itchy eyes (bị ngứa mắt)", "exEn": "It's dusty, so people easily get <strong>itchy eyes</strong>.", "exVi": "Trời bụi bặm nên mọi người dễ bị ngứa mắt."}, {"word": "pricey", "pos": "(adj)", "ipa": "/ˈpraɪ.si/", "meaning": "đắt đỏ (= expensive, costly)", "colloc": "a bit pricey (hơi đắt đỏ)", "exEn": "I want to go to the shopping mall more often, but it's a bit <strong>pricey</strong>.", "exVi": "Mình muốn đến trung tâm thương mại thường xuyên hơn, nhưng hơi đắt đỏ."}, {"word": "hygiene risk", "pos": "(n phr)", "ipa": "/ˈhaɪ.dʒiːn rɪsk/", "meaning": "nguy cơ mất vệ sinh", "colloc": "hygiene risks of street food (nguy cơ vệ sinh của đồ ăn đường phố)", "exEn": "Schools and parents should warn teens about the <strong>hygiene risks</strong> of street food.", "exVi": "Nhà trường và phụ huynh nên cảnh báo thanh thiếu niên về nguy cơ vệ sinh của đồ ăn đường phố."}], "audios": [{"id": "u2_1", "title": "Audio 1: Traffic & Life in the City (Trang & Ben)", "transcript": ["<strong>Trang:</strong> Hi, Ben. Sorry I couldn't get online earlier. I got stuck in a traffic jam and came home late.", "<strong>Ben:</strong> No problem, Trang. Did you go by bus?", "<strong>Trang:</strong> No. My dad picked me up. I rarely use the bus. It's slow and packed with people.", "<strong>Ben:</strong> I mostly get around by underground. It's more reliable than the bus.", "<strong>Trang:</strong> That's great.", "<strong>Ben:</strong> But traffic congestion is terrible in London. You know, the more crowded the city gets, the more congested the streets are.", "<strong>Trang:</strong> Yeah... and the more polluted they may become. There's a construction site in my neighbourhood. It's dusty, so people easily get itchy eyes.", "<strong>Ben:</strong> It must be noisy, too. The noise probably makes people feel stressed sometimes.", "<strong>Trang:</strong> That's right. But new buildings make the city look modern and attractive. Do you remember the grand building downtown?", "<strong>Ben:</strong> Of course. How's it now? When I left Viet Nam, they nearly finished it.", "<strong>Trang:</strong> Well, it's now a shopping mall. Teens like it because it's modern and fun.", "<strong>Ben:</strong> Do you often go there?", "<strong>Trang:</strong> Sometimes. I watch movies there with my sister. I want to go there more often, but it's a bit pricey.", "<strong>Ben:</strong> It's expensive here in London, too..."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to Trang and Ben talking about city life. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Trang came home late because she took the bus.", "ans": "F", "exp": "Sai: Bố Trang đón bạn ấy nhưng họ bị kẹt xe ('My dad picked me up... got stuck in a traffic jam')."}, {"q": "2. Ben mostly travels by underground because it is more reliable than the bus.", "ans": "T", "exp": "Đúng: 'I mostly get around by underground. It's more reliable than the bus.'"}, {"q": "3. The construction site in Trang's neighbourhood is dusty and causes itchy eyes.", "ans": "T", "exp": "Đúng: 'It's dusty, so people easily get itchy eyes.'"}, {"q": "4. Trang goes to the new shopping mall every day with her sister.", "ans": "F", "exp": "Sai: Trang chỉ thỉnh thoảng đi vì nó hơi đắt ('Sometimes... it's a bit pricey')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the notes with NO MORE THAN TWO WORDS.", "text": "Trang rarely uses the bus because it is slow and {0} people. In London, Ben says {1} is terrible. Meanwhile, the grand building downtown is now a {2}, where Trang sometimes watches {3} with her sister.", "blanks": [{"valid": ["packed with"], "label": "packed with"}, {"valid": ["traffic congestion"], "label": "traffic congestion"}, {"valid": ["shopping mall"], "label": "shopping mall"}, {"valid": ["movies"], "label": "movies"}]}]}, {"id": "u2_2", "title": "Audio 2: How Teens Feel About Their City (Tom, Elena & Chi)", "transcript": ["<strong>Narrator:</strong> In today's show, we ask three teens how they feel about living in their city and how to make it a more liveable place. Hi, Tom. Do you want to start first?", "<strong>Tom:</strong> Hi everyone. I love my city. It has good parks, libraries, and cinemas. However, traffic is getting worse, and the buses are quite old and uncomfortable. I think they should widen the roads and have more air-conditioned buses.", "<strong>Narrator:</strong> Thanks, Tom. How about you, Elena?", "<strong>Elena:</strong> Well, I'm not happy with my city. The only place teens can find entertainment is a shopping mall but it's very costly, so I don't like it. I want more free sports facilities so that we can do physical activities.", "<strong>Narrator:</strong> Nice idea, Elena. And what about your city, Chi?", "<strong>Chi:</strong> It's really convenient living in my city. There are food stalls at almost all street corners. Many teens like street food and are too lazy to cook on their own. I think schools and parents should warn them about the hygiene risks of street food. Parents should also teach their children how to cook."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the three teens and choose the best answer (A, B, C, or D).", "items": [{"q": "1. What does Tom suggest to improve traffic in his city?", "opts": ["A. Build an underground system", "B. Widen the roads and have more air-conditioned buses", "C. Ban private cars", "D. Make buses free"], "ans": 1, "exp": "Đáp án B: 'I think they should widen the roads and have more air-conditioned buses.'"}, {"q": "2. Why is Elena NOT happy with the shopping mall in her city?", "opts": ["A. It is too far away.", "B. It is very costly.", "C. It is too crowded.", "D. It has no cinema."], "ans": 1, "exp": "Đáp án B: 'The only place teens can find entertainment is a shopping mall but it's very costly'."}, {"q": "3. What does Elena want her city to have more of?", "opts": ["A. Parks and libraries", "B. Food stalls", "C. Free sports facilities", "D. Cinemas"], "ans": 2, "exp": "Đáp án C: 'I want more free sports facilities so that we can do physical activities.'"}, {"q": "4. According to Chi, what should parents do?", "opts": ["A. Give teens more money for street food", "B. Warn teens about hygiene risks and teach them how to cook", "C. Close all street food stalls", "D. Take teens to restaurants"], "ans": 1, "exp": "Đáp án B: 'warn them about the hygiene risks of street food. Parents should also teach their children how to cook.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "Tom loves his city's parks, {0}, and cinemas, though the buses are old and {1}. Elena wants free sports facilities for {2} activities. Chi notes there are {3} at almost all street corners, making many teens too lazy to cook.", "blanks": [{"valid": ["libraries"], "label": "libraries"}, {"valid": ["uncomfortable"], "label": "uncomfortable"}, {"valid": ["physical"], "label": "physical"}, {"valid": ["food stalls"], "label": "food stalls"}]}]}]}, {"id": "u3", "label": "Unit 3", "topic": "Healthy Living for Teens", "vocab": [{"word": "counsellor", "pos": "(n)", "ipa": "/ˈkaʊn.səl.ər/", "meaning": "người tư vấn, cố vấn", "colloc": "school counsellor (cố vấn tâm lý học đường)", "exEn": "The <strong>school counsellor</strong> gave us tips for good physical and mental health.", "exVi": "Cô cố vấn học đường đã cho chúng mình các mẹo để có sức khỏe thể chất và tinh thần tốt."}, {"word": "well-balanced", "pos": "(adj)", "ipa": "/ˌwelˈbæl.ənst/", "meaning": "cân bằng tốt", "colloc": "a well-balanced life (cuộc sống cân bằng)", "exEn": "If you want to have good mental health, you should have a <strong>well-balanced</strong> life.", "exVi": "Nếu muốn có sức khỏe tinh thần tốt, các em nên có một cuộc sống cân bằng."}, {"word": "priority", "pos": "(n)", "ipa": "/praɪˈɒr.ə.ti/", "meaning": "sự ưu tiên", "colloc": "give priority to sth (ưu tiên cho việc gì)", "exEn": "You have to manage your time by giving <strong>priority</strong> to your work.", "exVi": "Các em phải quản lý thời gian bằng cách ưu tiên cho công việc của mình."}, {"word": "due date", "pos": "(n phr)", "ipa": "/ˈdjuː deɪt/", "meaning": "hạn chót (= deadline)", "colloc": "meet the due dates (kịp hạn chót)", "exEn": "I enter the <strong>due dates</strong> and test dates into a calendar.", "exVi": "Mình nhập các ngày hạn chót và ngày thi vào lịch."}, {"word": "distraction", "pos": "(n)", "ipa": "/dɪˈstræk.ʃən/", "meaning": "sự xao nhãng, thứ gây mất tập trung", "colloc": "minimise distractions (giảm thiểu sự xao nhãng)", "exEn": "I try to minimise <strong>distractions</strong> when I do my schoolwork.", "exVi": "Mình cố gắng giảm thiểu những thứ gây xao nhãng khi làm bài tập."}, {"word": "stressed out", "pos": "(adj phr)", "ipa": "/strest aʊt/", "meaning": "căng thẳng, áp lực", "colloc": "be/feel stressed out (cảm thấy căng thẳng)", "exEn": "I start working on projects early so I'm not <strong>stressed out</strong>.", "exVi": "Mình bắt đầu làm dự án sớm để không bị căng thẳng."}], "audios": [{"id": "u3_1", "title": "Audio 1: Tips for Physical & Mental Health", "transcript": ["<strong>School Counsellor:</strong> Good morning, class. Welcome to our 'Tips for Good Physical and Mental Health'. In this session, feel free to ask any questions.", "<strong>Nick:</strong> How can we keep good physical health?", "<strong>School Counsellor:</strong> You should get enough sleep, eat a healthy diet, and do physical exercise regularly.", "<strong>Mai:</strong> My parents say students of our age need to sleep at least eight hours a day. Is that right?", "<strong>School Counsellor:</strong> Yes, it is.", "<strong>Phong:</strong> But we often find it difficult to get a good night's sleep, especially before exams. Could you offer us any advice?", "<strong>School Counsellor:</strong> I understand that exams bring about lots of stress. You can reduce this stress by studying long before the exam, not waiting until the night before it.", "<strong>Phong:</strong> Thank you. Do you have any tips about looking after our mental health?", "<strong>School Counsellor:</strong> If you want to have good mental health, you should have a well-balanced life. I mean you should balance your study and life.", "<strong>Nick:</strong> But how can we balance them?", "<strong>School Counsellor:</strong> Well, you have to manage your time by planning your schedule and giving priority to your work. And you should balance your study and play time."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the session with the school counsellor. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. To keep good physical health, students should get enough sleep, eat healthily, and exercise regularly.", "ans": "T", "exp": "Đúng: 'get enough sleep, eat a healthy diet, and do physical exercise regularly'."}, {"q": "2. Students of Mai's age need at least six hours of sleep a day.", "ans": "F", "exp": "Sai: Cần ngủ ít nhất 8 tiếng mỗi ngày ('at least eight hours a day')."}, {"q": "3. The counsellor advises students to study the night before the exam to reduce stress.", "ans": "F", "exp": "Sai: Nên học từ lâu trước kỳ thi, không đợi đến đêm trước ngày thi ('studying long before the exam, not waiting until the night before it')."}, {"q": "4. Planning a schedule and giving priority to work help students balance study and life.", "ans": "T", "exp": "Đúng: 'manage your time by planning your schedule and giving priority to your work'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the tips with NO MORE THAN TWO WORDS.", "text": "Students often find it hard to sleep well before {0} because of stress. For good {1} health, the counsellor advises having a {2} life by managing time and balancing study and {3} time.", "blanks": [{"valid": ["exams"], "label": "exams"}, {"valid": ["mental"], "label": "mental"}, {"valid": ["well-balanced", "well balanced"], "label": "well-balanced"}, {"valid": ["play"], "label": "play"}]}]}, {"id": "u3_2", "title": "Audio 2: Time Management Tips (Trang, Phong & Tom)", "transcript": ["<strong>Trang:</strong> I use a calendar to plan my work ahead. At the beginning of each term, I take a broad view of what I have to do by entering the due dates and test dates into a calendar. I often do these with different colours, for example, red for deadlines, green for exams...", "<strong>Phong:</strong> I try to minimise distractions. Besides cell phones, social media, and friends, there are a lot of activities that can take my attention away from my schoolwork. When it's time to start my work, I turn off my cell phone and sign out of social media accounts.", "<strong>Tom:</strong> I never leave homework until the day before it's due. I review my projects and coming tests and add them to my schedule. I arrange to start working on them well before they're due, so I'm not stressed out to meet the due dates."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to Trang, Phong, and Tom sharing their study habits and choose the correct answer.", "items": [{"q": "1. What colour does Trang use on her calendar for exams?", "opts": ["A. Red", "B. Blue", "C. Green", "D. Yellow"], "ans": 2, "exp": "Đáp án C: 'red for deadlines, green for exams'."}, {"q": "2. What does Phong do when it is time to start his schoolwork?", "opts": ["A. Calls his friends", "B. Turns off his cell phone and signs out of social media", "C. Uses a calendar", "D. Listens to music"], "ans": 1, "exp": "Đáp án B: 'I turn off my cell phone and sign out of social media accounts.'"}, {"q": "3. When does Tom start working on his projects and homework?", "opts": ["A. The day before they are due", "B. Well before they are due", "C. Only on weekends", "D. At the end of the term"], "ans": 1, "exp": "Đáp án B: 'I arrange to start working on them well before they're due'."}, {"q": "4. Who mentions using different colours to plan work ahead?", "opts": ["A. Trang", "B. Phong", "C. Tom", "D. All three students"], "ans": 0, "exp": "Đáp án A: Trang dùng lịch với các màu sắc khác nhau ('I often do these with different colours')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Trang uses a {0} at the beginning of each term, marking {1} in red. Phong tries to minimise {2} from phones and social media. Tom adds projects and coming tests to his schedule so he isn't {3} to meet the due dates.", "blanks": [{"valid": ["calendar"], "label": "calendar"}, {"valid": ["deadlines"], "label": "deadlines"}, {"valid": ["distractions"], "label": "distractions"}, {"valid": ["stressed out"], "label": "stressed out"}]}]}]}, {"id": "u4", "label": "Unit 4", "topic": "Remembering the Past", "vocab": [{"word": "complex", "pos": "(n)", "ipa": "/ˈkɒm.pleks/", "meaning": "quần thể, khu phức hợp", "colloc": "temple complex (quần thể đền đài)", "exEn": "Angkor Wat is a temple <strong>complex</strong>, the largest religious monument in the world.", "exVi": "Angkor Wat là một quần thể đền đài, di tích tôn giáo lớn nhất thế giới."}, {"word": "communal house", "pos": "(n phr)", "ipa": "/kəˈmjuː.nəl haʊs/", "meaning": "đình làng", "colloc": "national historic site (di tích lịch sử quốc gia)", "exEn": "Our project is about Dinh Bang <strong>Communal House</strong> in Bac Ninh Province.", "exVi": "Dự án của nhóm em là về Đình Đình Bảng ở tỉnh Bắc Ninh."}, {"word": "occupied", "pos": "(adj)", "ipa": "/ˈɒk.jʊ.paɪd/", "meaning": "có người ở / sử dụng", "colloc": "the oldest occupied castle (lâu đài lâu đời nhất vẫn có người ở)", "exEn": "Windsor Castle is the oldest and largest <strong>occupied</strong> castle in the world.", "exVi": "Lâu đài Windsor là lâu đài có người ở lâu đời và lớn nhất thế giới."}, {"word": "preserve", "pos": "(v)", "ipa": "/prɪˈzɜːv/", "meaning": "bảo tồn, gìn giữ", "colloc": "preserve our heritage (bảo tồn di sản) • preservation (n)", "exEn": "We need to <strong>preserve</strong> our heritage for future generations.", "exVi": "Chúng ta cần bảo tồn di sản cho các thế hệ tương lai."}, {"word": "barefoot", "pos": "(adv/adj)", "ipa": "/ˈbeə.fʊt/", "meaning": "chân trần, đi chân đất", "colloc": "walk barefoot (đi chân đất)", "exEn": "We didn't have shoes or sandals. We were walking <strong>barefoot</strong>.", "exVi": "Ngày xưa bà không có giày hay dép. Bọn bà toàn đi chân đất."}, {"word": "tug of war", "pos": "(n phr)", "ipa": "/ˌtʌɡ əv ˈwɔːr/", "meaning": "trò chơi kéo co", "colloc": "traditional games (trò chơi dân gian): hide-and-seek, tug of war, skipping", "exEn": "We played traditional games such as hide-and-seek, <strong>tug of war</strong>, and skipping.", "exVi": "Bọn bà chơi các trò chơi dân gian như trốn tìm, kéo co và nhảy dây."}], "audios": [{"id": "u4_1", "title": "Audio 1: Heritage Projects (Teacher, Mi, Nam & Lan)", "transcript": ["<strong>Teacher:</strong> Now let's look at what you've done on your projects. Group one first, please.", "<strong>Mi:</strong> OK. This is Angkor Wat in Cambodia. It's a temple complex, the largest religious monument in the world.", "<strong>Teacher:</strong> Fantastic! When did people build it?", "<strong>Mi:</strong> They built it in the 12th century. It's a World Heritage Site. Millions of visitors go there every year.", "<strong>Teacher:</strong> Thank you. I wish I could go there one day too. And now group two, please.", "<strong>Nam:</strong> Our project is about Dinh Bang Communal House in Bac Ninh Province - a national historic site. People were building it for 36 years, and it's about 300 years old!", "<strong>Teacher:</strong> Great! It's quite magnificent! Now group three, please.", "<strong>Lan:</strong> Well, this is Windsor Castle in England. It was built about a thousand years ago. It's been the home for about 40 English kings and queens.", "<strong>Teacher:</strong> Yeah. It's the oldest and largest occupied castle in the world.", "<strong>Mi & Nam:</strong> Amazing! So we need to preserve our heritage for future generations.", "<strong>Teacher:</strong> Right. Thanks to preservation efforts, we know a lot about our history and life in the past."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the class presentations on heritage sites. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Angkor Wat in Cambodia was built in the 12th century.", "ans": "T", "exp": "Đúng: 'They built it in the 12th century.'"}, {"q": "2. It took people 300 years to build Dinh Bang Communal House.", "ans": "F", "exp": "Sai: Xây trong 36 năm, và đến nay khoảng 300 năm tuổi ('building it for 36 years, and it's about 300 years old')."}, {"q": "3. Windsor Castle has been the home for about 40 English kings and queens.", "ans": "T", "exp": "Đúng: 'It's been the home for about 40 English kings and queens.'"}, {"q": "4. Windsor Castle is no longer occupied today.", "ans": "F", "exp": "Sai: Đây là lâu đài có người ở lâu đời và lớn nhất thế giới ('oldest and largest occupied castle')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the notes with NO MORE THAN TWO WORDS.", "text": "Angkor Wat is the largest {0} monument in the world. Dinh Bang Communal House is a national {1} site in Bac Ninh Province. Windsor Castle was built about a {2} years ago. Thanks to {3} efforts, we learn much about our history.", "blanks": [{"valid": ["religious"], "label": "religious"}, {"valid": ["historic"], "label": "historic"}, {"valid": ["thousand"], "label": "thousand"}, {"valid": ["preservation"], "label": "preservation"}]}]}, {"id": "u4_2", "title": "Audio 2: School Life in the Past (Thanh & Grandma)", "transcript": ["<strong>Thanh:</strong> Grandma, you say that you had three months for summer holiday when you were a pupil?", "<strong>Grandma:</strong> Right. And we did lots of things during the summer.", "<strong>Thanh:</strong> Wow, I wish we had a three-month summer holiday! Did you stay at school all day during the school year?", "<strong>Grandma:</strong> No, we had lessons in the morning only.", "<strong>Thanh:</strong> Did you have a lot of homework?", "<strong>Grandma:</strong> Not a lot. And we never had extra lessons.", "<strong>Thanh:</strong> Really? Did you study the same subjects as we do now?", "<strong>Grandma:</strong> Yes and no. We didn't have music and arts, or computer science.", "<strong>Thanh:</strong> How did you go to school then?", "<strong>Grandma:</strong> Well, we walked all the time. And we didn't have shoes or sandals. We were walking barefoot.", "<strong>Thanh:</strong> Poor you! But what did you do during break time? Did you chat with your friends or...?", "<strong>Grandma:</strong> Yes, but... face-to-face. And we played traditional games such as hide-and-seek, tug of war, skipping, etc. There were no mobile phones or iPads then.", "<strong>Thanh:</strong> Well, those were the days..."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to Thanh talking with his grandma and choose the correct answer.", "items": [{"q": "1. When did Grandma have lessons during the school year?", "opts": ["A. All day", "B. In the morning only", "C. In the afternoon only", "D. In the evening"], "ans": 1, "exp": "Đáp án B: 'No, we had lessons in the morning only.'"}, {"q": "2. Which subjects did Grandma NOT study at school?", "opts": ["A. Maths and Literature", "B. History and Geography", "C. Music and arts, or computer science", "D. Biology and Physics"], "ans": 2, "exp": "Đáp án C: 'We didn't have music and arts, or computer science.'"}, {"q": "3. How did Grandma go to school?", "opts": ["A. By bicycle", "B. By bus", "C. She walked barefoot", "D. Her parents drove her"], "ans": 2, "exp": "Đáp án C: 'we walked all the time. And we didn't have shoes or sandals. We were walking barefoot.'"}, {"q": "4. What did Grandma do during break time?", "opts": ["A. Played games on iPads", "B. Chatted face-to-face and played traditional games", "C. Did extra lessons", "D. Slept in the classroom"], "ans": 1, "exp": "Đáp án B: 'face-to-face. And we played traditional games such as hide-and-seek, tug of war, skipping'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "When Grandma was a pupil, she had {0} months for summer holiday and never had {1} lessons. Because they had no shoes or {2}, they walked barefoot to school. During break time, they played traditional games like hide-and-seek, tug of war, and {3}.", "blanks": [{"valid": ["three", "3"], "label": "three"}, {"valid": ["extra"], "label": "extra"}, {"valid": ["sandals"], "label": "sandals"}, {"valid": ["skipping"], "label": "skipping"}]}]}]}, {"id": "u5", "label": "Unit 5", "topic": "Our Experiences", "vocab": [{"word": "local speciality", "pos": "(n phr)", "ipa": "/ˈləʊ.kəl ˌspeʃ.iˈæl.ə.ti/", "meaning": "đặc sản địa phương", "colloc": "buy/try local specialities (mua/thử đặc sản địa phương)", "exEn": "I've been back from Da Lat. I have some <strong>local specialities</strong> for you.", "exVi": "Mình mới từ Đà Lạt về. Mình có vài món đặc sản địa phương cho cậu đây."}, {"word": "flora and fauna", "pos": "(n phr)", "ipa": "/ˌflɔː.rə ænd ˈfɔː.nə/", "meaning": "hệ thực vật và động vật", "colloc": "rich in flora and fauna (giàu hệ động thực vật)", "exEn": "The area is rich in <strong>flora and fauna</strong> with more than 150 species.", "exVi": "Khu vực này rất giàu hệ động thực vật với hơn 150 loài."}, {"word": "thrilling", "pos": "(adj)", "ipa": "/ˈθrɪl.ɪŋ/", "meaning": "hồi hộp, ly kỳ, thú vị", "colloc": "a thrilling ride (chuyến đi đầy phấn khích)", "exEn": "We rode a jeep to the top. It was a <strong>thrilling</strong> ride up there.", "exVi": "Bọn mình đi xe jeep lên đỉnh. Đó là một chuyến đi đầy phấn khích."}, {"word": "bully", "pos": "(v)", "ipa": "/ˈbʊl.i/", "meaning": "bắt nạt", "colloc": "be bullied at school (bị bắt nạt ở trường)", "exEn": "My worst experience at school was when a classmate <strong>bullied</strong> me.", "exVi": "Trải nghiệm tệ nhất của bố ở trường là khi bị một bạn cùng lớp bắt nạt."}, {"word": "go blank", "pos": "(v phr)", "ipa": "/ɡəʊ blæŋk/", "meaning": "trống rỗng (đầu óc không nhớ ra gì)", "colloc": "one's mind goes blank (đầu óc trống rỗng)", "exEn": "My mind suddenly <strong>went blank</strong>. I couldn't say anything.", "exVi": "Đầu óc con bỗng nhiên trống rỗng. Con không thể nói được gì cả."}, {"word": "learn by rote", "pos": "(v phr)", "ipa": "/lɜːn baɪ rəʊt/", "meaning": "học vẹt", "colloc": "learn by rote without understanding (học vẹt mà không hiểu bài)", "exEn": "I actually <strong>learnt it by rote</strong> without really understanding the lesson.", "exVi": "Thực ra con đã học vẹt mà không thực sự hiểu bài."}], "audios": [{"id": "u5_1", "title": "Audio 1: A Trip to Da Lat (Tom & Mi)", "transcript": ["<strong>Tom:</strong> Hi, Mi. I've been back from Da Lat. I have some local specialities for you.", "<strong>Mi:</strong> Thanks, Tom. I guess you and your family had a great time there.", "<strong>Tom:</strong> Yeah. We visited Langbiang Mountain and Cu Lan Village. We saw a gong show in the evening.", "<strong>Mi:</strong> What did you do on Langbiang Mountain?", "<strong>Tom:</strong> We rode a jeep to the top. It was a thrilling ride up there. Then we took an eco-tour of Langbiang Mountain. They said that the area is rich in flora and fauna with more than 150 plant and animal species.", "<strong>Mi:</strong> Sounds amazing! What did you do then?", "<strong>Tom:</strong> We took pictures of the magnificent scenery. It was really enjoyable!", "<strong>Mi:</strong> Then did you explore Cu Lan Village?", "<strong>Tom:</strong> Yes. We had a brilliant tour around the village. We also rode horses and a jeep along a stream.", "<strong>Mi:</strong> That must have been exciting, Tom.", "<strong>Tom:</strong> It definitely was. In the evening, we saw an interesting gong show. We danced and sang with the locals. And we tried grilled pork. It was a really memorable evening. I'll show you some pictures I took there.", "<strong>Mi:</strong> Cool!"], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to Tom telling Mi about his trip to Da Lat. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Tom brought Mi some local specialities from Da Lat.", "ans": "T", "exp": "Đúng: 'I have some local specialities for you.'"}, {"q": "2. Tom and his family walked to the top of Langbiang Mountain.", "ans": "F", "exp": "Sai: Họ đi xe jeep lên đỉnh ('We rode a jeep to the top.')."}, {"q": "3. Langbiang Mountain has more than 150 plant and animal species.", "ans": "T", "exp": "Đúng: 'rich in flora and fauna with more than 150 plant and animal species'."}, {"q": "4. In the evening, they watched a gong show and tried grilled chicken.", "ans": "F", "exp": "Sai: Họ thử thịt heo nướng ('we tried grilled pork')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "On Langbiang Mountain, Tom took an {0} and took pictures of the magnificent {1}. At Cu Lan Village, his family rode {2} and a jeep along a stream. In the evening, they danced and sang with the locals at a {3}.", "blanks": [{"valid": ["eco-tour", "eco tour"], "label": "eco-tour"}, {"valid": ["scenery"], "label": "scenery"}, {"valid": ["horses"], "label": "horses"}, {"valid": ["gong show"], "label": "gong show"}]}]}, {"id": "u5_2", "title": "Audio 2: Worst School Experiences (Minh & Dad)", "transcript": ["<strong>Minh:</strong> Dad, what was your worst experience at school?", "<strong>Dad:</strong> A classmate bullied me.", "<strong>Minh:</strong> Really? What happened, dad?", "<strong>Dad:</strong> A big boy in my class was always taking my things. I could never get anything back. Once he and his friends waited for me outside the school and snatched my backpack. They got all my money.", "<strong>Minh:</strong> What did you do then?", "<strong>Dad:</strong> I was so angry that I fought back.", "<strong>Minh:</strong> Wow. What happened next?", "<strong>Dad:</strong> He was totally surprised. But then he returned my money and went away... What about you?", "<strong>Minh:</strong> Well, it was just last week. My biology teacher checked our understanding of the previous lesson. My mind suddenly went blank. I stood there and couldn't say anything. I felt so embarrassed!", "<strong>Dad:</strong> So what happened then?", "<strong>Minh:</strong> I got a zero.", "<strong>Dad:</strong> Sorry about that.", "<strong>Minh:</strong> It was such a terrible experience.", "<strong>Dad:</strong> Didn't you revise the lesson?", "<strong>Minh:</strong> I did. But I actually learnt it by rote without really understanding the lesson."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to Minh and his dad talking about their worst experiences at school and choose the correct answer.", "items": [{"q": "1. What did the bully and his friends take from Minh's dad outside the school?", "opts": ["A. His bicycle", "B. His books", "C. His backpack and all his money", "D. His lunch box"], "ans": 2, "exp": "Đáp án C: 'snatched my backpack. They got all my money.'"}, {"q": "2. What happened after Minh's dad fought back?", "opts": ["A. The teacher called his parents.", "B. The bully was surprised, returned his money, and went away.", "C. The bully ran to the principal.", "D. They became best friends."], "ans": 1, "exp": "Đáp án B: 'He was totally surprised. But then he returned my money and went away.'"}, {"q": "3. Which subject was Minh's teacher checking last week?", "opts": ["A. History", "B. Chemistry", "C. Biology", "D. Physics"], "ans": 2, "exp": "Đáp án C: 'My biology teacher checked our understanding of the previous lesson.'"}, {"q": "4. Why did Minh get a zero even though he revised the lesson?", "opts": ["A. He was sick.", "B. He revised the wrong chapter.", "C. He learnt it by rote without really understanding it.", "D. He forgot his notebook."], "ans": 2, "exp": "Đáp án C: 'I actually learnt it by rote without really understanding the lesson.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "When Minh's dad was at school, a classmate {0} him and once snatched his {1}. For Minh, his worst experience was last week when his mind suddenly went {2}, making him feel so {3} and get a zero.", "blanks": [{"valid": ["bullied"], "label": "bullied"}, {"valid": ["backpack"], "label": "backpack"}, {"valid": ["blank"], "label": "blank"}, {"valid": ["embarrassed"], "label": "embarrassed"}]}]}]}];
+
+  let currentUnitIdx = 0;
+  let currentSubTab = "vocab";
+  let progress = JSON.parse(localStorage.getItem("e09_listening_progress") || "{}");
+
+  // Smart audio path auto-detection state
+  let audioCandidates = [];
+  let candidateIdx = 0;
+
+  document.getElementById("studentName").value = localStorage.getItem("e09_st_name") || "";
+  document.getElementById("studentClass").value = localStorage.getItem("e09_st_class") || "";
+
+  function saveProfile() {
+    localStorage.setItem("e09_st_name", document.getElementById("studentName").value);
+    localStorage.setItem("e09_st_class", document.getElementById("studentClass").value);
+  }
+
+  function updateProgressUI() {
+    const doneCount = Object.keys(progress).length;
+    document.getElementById("progressPill").textContent = `Đã làm: ${doneCount} / 10 bài`;
+  }
+
+  function renderUnitNav() {
+    document.getElementById("unitNav").innerHTML = UNITS.map((u, idx) => `
+      <button class="unit-tab ${idx === currentUnitIdx ? 'active' : ''}" onclick="selectUnit(${idx})">
+        ${u.label}: ${u.topic}
+      </button>
+    `).join("");
+  }
+
+  function renderSubNav() {
+    const u = UNITS[currentUnitIdx];
+    const a0Done = progress[u.audios[0].id] ? `<span class="done-badge">✓ ${progress[u.audios[0].id]}</span>` : "";
+    const a1Done = progress[u.audios[1].id] ? `<span class="done-badge">✓ ${progress[u.audios[1].id]}</span>` : "";
+    document.getElementById("subNav").innerHTML = `
+      <button class="sub-tab ${currentSubTab === 'vocab' ? 'active' : ''}" onclick="selectSubTab('vocab')">🗂 Từ vựng & IPA (${u.vocab.length})</button>
+      <button class="sub-tab ${currentSubTab === 'a0' ? 'active' : ''}" onclick="selectSubTab('a0')">🎧 Audio 1 ${a0Done}</button>
+      <button class="sub-tab ${currentSubTab === 'a1' ? 'active' : ''}" onclick="selectSubTab('a1')">🎧 Audio 2 ${a1Done}</button>
+    `;
+  }
+
+  function selectUnit(idx) {
+    currentUnitIdx = idx;
+    currentSubTab = "vocab";
+    renderAll();
+  }
+
+  function selectSubTab(tab) {
+    currentSubTab = tab;
+    renderAll();
+  }
+
+  function renderAll() {
+    const u = UNITS[currentUnitIdx];
+    document.getElementById("unitTitle").textContent = `${u.label}: ${u.topic}`;
+    renderUnitNav();
+    renderSubNav();
+    updateProgressUI();
+
+    if (currentSubTab === "vocab") {
+      renderVocab(u.vocab);
+    } else {
+      const aIdx = currentSubTab === "a0" ? 0 : 1;
+      renderAudioSection(u.audios[aIdx]);
+    }
+  }
+
+  // --- VOCABULARY ---
+  function renderVocab(vocabList) {
+    document.getElementById("contentArea").innerHTML = `
+      <div class="vocab-grid">
+        ${vocabList.map(v => `
+          <div class="v-card">
+            <div class="v-top">
+              <div>
+                <div class="v-word">${v.word} <span class="v-pos">${v.pos}</span></div>
+                <div class="v-ipa">${v.ipa}</div>
+              </div>
+              <button class="v-speak" title="Nghe phát âm" onclick="speakWord('${v.word.replace(/'/g, "\'")}')">🔊</button>
+            </div>
+            <div class="v-meaning">${v.meaning}</div>
+            <div class="v-colloc"><strong>Collocations:</strong> ${v.colloc}</div>
+            <div class="v-ex">
+              <div>${v.exEn}</div>
+              <div class="v-ex-vi">${v.exVi}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function speakWord(word) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  // --- SMART AUDIO LOADER ---
+  function initSmartAudio(audioId) {
+    audioCandidates = [
+      `audio/${audioId}.mp3`,
+      `Audio/${audioId}.mp3`,
+      `${audioId}.mp3`,
+      `audio/${audioId}.m4a`,
+      `Audio/${audioId}.m4a`,
+      `${audioId}.m4a`,
+      `audio/${audioId}.MP3`,
+      `Audio/${audioId}.MP3`,
+      `${audioId}.MP3`,
+      `audio/${audioId}.mp3.mp3`,
+      `Audio/${audioId}.mp3.mp3`,
+      `${audioId}.mp3.mp3`
+    ];
+    candidateIdx = 0;
+    const player = document.getElementById("mainAudio");
+    const okEl = document.getElementById("audioOk");
+    const errEl = document.getElementById("audioErr");
+
+    if (!player) return;
+
+    player.onloadedmetadata = () => {
+      errEl.style.display = "none";
+      okEl.style.display = "block";
+      const loadedSrc = player.dataset.manualName || audioCandidates[candidateIdx];
+      okEl.textContent = `✅ Đã nhận diện file âm thanh: ${loadedSrc}`;
+    };
+
+    player.onerror = () => {
+      candidateIdx++;
+      if (candidateIdx < audioCandidates.length) {
+        player.src = audioCandidates[candidateIdx];
+        player.load();
+      } else {
+        okEl.style.display = "none";
+        errEl.style.display = "block";
+      }
+    };
+
+    player.src = audioCandidates[0];
+    player.load();
+  }
+
+  function loadManualAudio(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const player = document.getElementById("mainAudio");
+    if (!player) return;
+    player.dataset.manualName = file.name;
+    player.src = URL.createObjectURL(file);
+    player.load();
+    player.play().catch(() => {});
+  }
+
+  // --- AUDIO SECTION ---
+  function renderAudioSection(audioObj) {
+    const tasksHtml = audioObj.tasks.map((task, tIdx) => {
+      if (task.type === "tf") {
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            ${task.items.map((item, i) => `
+              <div class="q-item" id="box_t${tIdx}_q${i}">
+                <div class="q-text">${item.q}</div>
+                <div class="tf-row">
+                  <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="T" /> True (T)</label>
+                  <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="F" /> False (F)</label>
+                </div>
+                <div class="feedback" id="fb_t${tIdx}_q${i}">${item.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (task.type === "mc") {
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            ${task.items.map((item, i) => `
+              <div class="q-item" id="box_t${tIdx}_q${i}">
+                <div class="q-text">${item.q}</div>
+                <div class="mc-col">
+                  ${item.opts.map((opt, oIdx) => `
+                    <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="${oIdx}" /> ${opt}</label>
+                  `).join("")}
+                </div>
+                <div class="feedback" id="fb_t${tIdx}_q${i}">${item.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (task.type === "gap") {
+        let formatted = task.text;
+        task.blanks.forEach((b, bIdx) => {
+          formatted = formatted.replace(`{${bIdx}}`, `<strong>(${bIdx + 1})</strong> <input type="text" class="gap-input" id="gap_t${tIdx}_b${bIdx}" placeholder="1-2 từ" /><span class="inline-ans" id="ans_t${tIdx}_b${bIdx}"></span>`);
+        });
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            <div class="gap-box">${formatted}</div>
+          </div>
+        `;
+      }
+      return "";
+    }).join("");
+
+    document.getElementById("contentArea").innerHTML = `
+      <div class="sticky-player">
+        <div class="player-top">
+          <div class="player-title">🎧 ${audioObj.title}</div>
+          <div class="player-controls">
+            <button class="btn btn-outline" onclick="seekAudio(-5)">⏪ -5s</button>
+            <button class="btn btn-outline" onclick="seekAudio(5)">⏩ +5s</button>
+            <select class="speed-sel" id="audioSpeed" onchange="changeSpeed(this.value)">
+              <option value="0.75">0.75x (Chậm)</option>
+              <option value="1" selected>1.0x (Chuẩn)</option>
+              <option value="1.25">1.25x (Nhanh)</option>
+            </select>
+            <button class="btn btn-primary" onclick="toggleTranscript()">📄 Hiện/Ẩn Transcript</button>
+          </div>
+        </div>
+        <audio id="mainAudio" controls preload="metadata"></audio>
+        <div class="audio-ok" id="audioOk"></div>
+        <div class="audio-err" id="audioErr">
+          ⚠️ Không tự động tìm thấy file <strong>${audioObj.id}.mp3</strong> (đã thử tìm trong <code>audio/</code>, <code>Audio/</code> và cùng thư mục với <code>index.html</code>).
+          <div class="manual-pick-row">
+            <span>Thử chọn file nhạc trực tiếp từ máy để nghe kiểm tra:</span>
+            <input type="file" accept="audio/*" onchange="loadManualAudio(this)" />
+          </div>
+        </div>
+        <div class="transcript-box" id="transcriptBox">
+          ${audioObj.transcript.map(line => `<p>${line}</p>`).join("")}
+        </div>
+      </div>
+
+      ${tasksHtml}
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="gradeAudio('${audioObj.id}')">✅ Nộp bài & Xem điểm</button>
+        <button class="btn btn-outline" onclick="renderAll()">🔄 Làm lại bài này</button>
+      </div>
+
+      <div class="result-banner" id="audioResult">
+        <div id="resTitle" style="font-size:0.95rem; opacity:0.9;">KẾT QUẢ BÀI NGHE</div>
+        <div class="res-score" id="resScore">0 / 0</div>
+        <div id="resDetail" style="font-size:0.9rem; color:#cbd5e1;"></div>
+      </div>
+    `;
+
+    initSmartAudio(audioObj.id);
+  }
+
+  function seekAudio(sec) {
+    const a = document.getElementById("mainAudio");
+    if (a) a.currentTime = Math.max(0, a.currentTime + sec);
+  }
+
+  function changeSpeed(val) {
+    const a = document.getElementById("mainAudio");
+    if (a) a.playbackRate = parseFloat(val);
+  }
+
+  function toggleTranscript() {
+    const box = document.getElementById("transcriptBox");
+    if (box) box.classList.toggle("show");
+  }
+
+  function normalize(s) {
+    return s.trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function gradeAudio(audioId) {
+    const u = UNITS[currentUnitIdx];
+    const audioObj = u.audios.find(a => a.id === audioId);
+    let total = 0;
+    let correct = 0;
+
+    audioObj.tasks.forEach((task, tIdx) => {
+      if (task.type === "tf" || task.type === "mc") {
+        task.items.forEach((item, i) => {
+          total++;
+          const box = document.getElementById(`box_t${tIdx}_q${i}`);
+          const fb = document.getElementById(`fb_t${tIdx}_q${i}`);
+          const sel = document.querySelector(`input[name="t${tIdx}_q${i}"]:checked`);
+          box.classList.remove("correct", "incorrect");
+          fb.classList.remove("ok", "bad");
+          fb.classList.add("show");
+
+          const isRight = sel && (task.type === "tf" ? sel.value === item.ans : parseInt(sel.value, 10) === item.ans);
+          if (isRight) {
+            correct++;
+            box.classList.add("correct");
+            fb.classList.add("ok");
+          } else {
+            box.classList.add("incorrect");
+            fb.classList.add("bad");
+          }
+        });
+      } else if (task.type === "gap") {
+        task.blanks.forEach((b, bIdx) => {
+          total++;
+          const inp = document.getElementById(`gap_t${tIdx}_b${bIdx}`);
+          const ansEl = document.getElementById(`ans_t${tIdx}_b${bIdx}`);
+          const val = normalize(inp.value);
+          inp.classList.remove("correct", "incorrect");
+          if (b.valid.includes(val)) {
+            correct++;
+            inp.classList.add("correct");
+            ansEl.textContent = "✓";
+            ansEl.style.color = "#16a34a";
+          } else {
+            inp.classList.add("incorrect");
+            ansEl.textContent = `(${b.label})`;
+            ansEl.style.color = "#dc2626";
+          }
+        });
+      }
+    });
+
+    const score10 = ((correct / total) * 10).toFixed(1);
+    progress[audioId] = `${score10}/10`;
+    localStorage.setItem("e09_listening_progress", JSON.stringify(progress));
+    renderSubNav();
+    updateProgressUI();
+
+    const name = document.getElementById("studentName").value.trim();
+    const cls = document.getElementById("studentClass").value.trim();
+    document.getElementById("resTitle").textContent = name ? `KẾT QUẢ CỦA: ${name.toUpperCase()} ${cls ? '(' + cls + ')' : ''}` : "KẾT QUẢ BÀI NGHE";
+    document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+    document.getElementById("resDetail").textContent = `Bạn trả lời đúng ${correct} / ${total} câu hỏi. Kết quả đã được lưu tự động!`;
+    const banner = document.getElementById("audioResult");
+    banner.classList.add("show");
+    banner.scrollIntoView({ behavior: "smooth" });
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
